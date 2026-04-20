@@ -1,0 +1,72 @@
+name: pension_helper
+description: "Мобильное приложение-помощник для пенсионеров"
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Локализация
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_local_notifications: ^20.1.0
+  timezone: ^0.10.0
+  shared_preferences: ^2.3.0
+  cupertino_icons: ^1.0.8
+  intl: ^0.20.2
+  url_launcher: ^6.3.2
+  google_generative_ai: ^0.4.5 
+  flutter_dotenv: ^6.0.0  
+  http: ^1.2.2 # ← оставляем
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1 
+  flutter_native_splash: ^2.4.3
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icons/          # убрали .env, он больше не нужен
+
+# ==================== LAUNCHER ICON ====================
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icons/app_icon.png"
+
+# ==================== SPLASH SCREEN ====================
+flutter_native_splash:
+  # Светлый режим
+  color: "#FFFFFF"
+  image: assets/icons/splash.png
+
+  # Принудительно белый цвет даже в тёмном режиме
+  color_dark: "#FFFFFF"
+  image_dark: assets/icons/splash.png
+
+  # Android 12+ — самое важное
+  android_12:
+    image: assets/icons/splash.png
+    color: "#FFFFFF"
+    icon_background_color: "#FFFFFF"
+
+    # Принудительно белый для тёмной темы на Android 12+
+    color_dark: "#FFFFFF"
+    icon_background_color_dark: "#FFFFFF"
+
+  ios: true
+  web: false
+# ======================================================
